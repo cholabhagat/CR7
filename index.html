@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SIUU Discipline HQ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="stadium-glow"></div>
+    <header class="hero">
+      <nav class="topbar">
+        <div class="brand"><span class="brand-mark">7</span><span>SIUU Discipline HQ</span></div>
+        <button id="resetDay" class="ghost-btn">Reset today</button>
+      </nav>
+      <section class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Train your life like an elite professional</p>
+          <h1>Your daily coach for fitness, study, productivity, and champion habits.</h1>
+          <p class="hero-text">A CR7-inspired command center that turns every day into a match: warm up, execute, recover, and review. No excuses — just clean reps.</p>
+          <div class="hero-actions">
+            <a class="primary-btn" href="#today">Start today's session</a>
+            <button id="coachTalk" class="secondary-btn">Coach boost</button>
+          </div>
+        </div>
+        <div class="coach-card" aria-label="virtual coach card">
+          <div class="silhouette"><span>7</span></div>
+          <div>
+            <p class="coach-label">Coach says</p>
+            <h2 id="coachQuote">Talent opens the door. Discipline keeps you inside.</h2>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section id="today" class="dashboard">
+        <article class="score-card big">
+          <p>Champion Score</p>
+          <strong id="championScore">0%</strong>
+          <span>Complete your essentials to raise the score.</span>
+          <div class="progress"><div id="scoreBar"></div></div>
+        </article>
+        <article class="score-card"><p>Fitness</p><strong id="fitnessScore">0/0</strong><span>Workouts + body care</span></article>
+        <article class="score-card"><p>Study</p><strong id="studyScore">0/0</strong><span>Deep focus blocks</span></article>
+        <article class="score-card"><p>Productivity</p><strong id="productivityScore">0/0</strong><span>Tasks that move life forward</span></article>
+      </section>
+
+      <section class="mission-grid">
+        <div class="panel planner">
+          <div class="panel-head">
+            <div><p class="eyebrow">Daily match plan</p><h2>Today's missions</h2></div>
+            <button id="addTask" class="small-btn">+ Add mission</button>
+          </div>
+          <div id="taskList" class="task-list"></div>
+        </div>
+
+        <div class="panel focus-panel">
+          <div class="panel-head"><div><p class="eyebrow">Deep work arena</p><h2>Focus timer</h2></div></div>
+          <div class="timer" id="timerDisplay">25:00</div>
+          <div class="timer-controls">
+            <button id="startTimer" class="primary-btn">Start</button>
+            <button id="pauseTimer" class="ghost-btn">Pause</button>
+            <button id="resetTimer" class="ghost-btn">Reset</button>
+          </div>
+          <label class="field">Focus goal<input id="focusGoal" placeholder="Math chapter, coding, reading..." /></label>
+        </div>
+      </section>
+
+      <section class="mission-grid three">
+        <div class="panel">
+          <p class="eyebrow">Body metrics</p><h2>Fitness log</h2>
+          <div class="metric-row"><label>Workout minutes<input id="workoutMinutes" type="number" min="0" /></label><label>Water glasses<input id="waterGlasses" type="number" min="0" /></label></div>
+          <label class="field">Training note<textarea id="trainingNote" placeholder="Sprints, pushups, gym, walk..."></textarea></label>
+        </div>
+        <div class="panel">
+          <p class="eyebrow">School mode</p><h2>Study tracker</h2>
+          <div class="metric-row"><label>Study minutes<input id="studyMinutes" type="number" min="0" /></label><label>Pages/Problems<input id="studyUnits" type="number" min="0" /></label></div>
+          <label class="field">Subject focus<textarea id="studyNote" placeholder="Physics numericals, history notes..."></textarea></label>
+        </div>
+        <div class="panel">
+          <p class="eyebrow">Reflection</p><h2>Captain's journal</h2>
+          <label class="field">Win of the day<textarea id="dailyWin" placeholder="What made you proud today?"></textarea></label>
+          <label class="field">Tomorrow's one promise<input id="tomorrowPromise" placeholder="One non-negotiable action" /></label>
+        </div>
+      </section>
+    </main>
+
+    <template id="taskTemplate">
+      <label class="task-item">
+        <input type="checkbox" />
+        <span class="task-title"></span>
+        <small class="task-category"></small>
+      </label>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
